@@ -42,5 +42,5 @@ Required external inputs:
 - The key layouts `keylayout/ACCDET.kl`, `fp-keys.kl` and `gf-keys.kl`, which are not included
   in this tree.
 
-A separate, experimental [Linux 4.9 port](https://github.com/nomorecoolnicknames/mtk-t-alps-release-q0-kernel-4.9-lc/tree/m5s-linux-4.9)
+A separate, experimental [Linux 4.9 port](https://github.com/ReMeizu/android_kernel_meizu_m5s/tree/lineage-20.0-m5s)
 is not used by this branch.
