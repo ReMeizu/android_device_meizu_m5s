@@ -25,22 +25,25 @@ Device tree for the Meizu M5s for LineageOS 20.0.
 
 ## Building
 
-```sh
-repo init -u https://github.com/LineageOS/android.git -b lineage-20.0
-# Add the local manifest from
-# https://github.com/nomorecoolnicknames/android_local_manifests_meizu (branch lineage-20.0)
-# to .repo/local_manifests/
-repo sync
-source build/envsetup.sh
-breakfast m5s
-brunch m5s
-```
+This is a standalone device tree. There is no complete public LineageOS 20
+manifest for `m5s`. In a LineageOS 20.0 checkout, place this branch at
+`device/meizu/m5s` and supply the matching dependencies below.
+The [public manifests](https://github.com/ReMeizu/android_local_manifests_meizu)
+cover other product configurations.
 
 Required external inputs:
 
 - The matching vendor tree (`vendor/meizu/m5s`) with firmware and platform compatibility changes.
 - A prebuilt `prebuilt-kernel/Image.gz-dtb` matching [EXPECTED.txt](prebuilt-kernel/EXPECTED.txt);
   the build rejects a missing or different kernel. Kernel source:
-  [Linux 4.9 for the M5s](https://github.com/nomorecoolnicknames/mtk-t-alps-release-q0-kernel-4.9-lc/tree/m5s-linux-4.9) (no tested boot image yet).
+  [Linux 4.9 for the M5s](https://github.com/ReMeizu/android_kernel_meizu_m5s/tree/lineage-20.0-m5s) (no tested boot image yet).
 - The audio configs `configs/audio/audio_effects.xml`, `audio_policy_configuration.xml` and
   `a2dp_audio_policy_configuration.xml`, which are not included in this tree.
+
+After adding the required inputs, build from the Android source root.
+
+```sh
+source build/envsetup.sh
+breakfast m5s
+brunch m5s
+```
