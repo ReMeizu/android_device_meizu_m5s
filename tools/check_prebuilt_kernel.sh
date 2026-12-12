@@ -7,8 +7,8 @@ set -u
 IMG=$1
 EXP=$2
 
-[ -f "$IMG" ] || { echo "ЯДРО НЕ НАЙДЕНО: $IMG" >&2; echo "prebuilt-kernel: ЯДРА НЕТ, см. подробности выше"; exit 0; }
-[ -f "$EXP" ] || { echo "НЕТ ФАЙЛА ОЖИДАНИЙ: $EXP" >&2; echo "prebuilt-kernel: НЕТ ФАЙЛА ОЖИДАНИЙ, см. подробности выше"; exit 0; }
+[ -f "$IMG" ] || { echo "Missing file: $IMG" >&2; echo "prebuilt-kernel: missing input"; exit 0; }
+[ -f "$EXP" ] || { echo "Missing file: $EXP" >&2; echo "prebuilt-kernel: missing input"; exit 0; }
 
 want_md5=$(awk '$1=="MD5"{print $2}' "$EXP")
 have_md5=$(md5sum "$IMG" | cut -d' ' -f1)
@@ -30,24 +30,17 @@ if i >= 0:
     except Exception:
         pass
 m = re.search(rb'Linux version [0-9][^\x00\n]{0,140}', raw)
-print(m.group(0).decode('utf-8', 'replace') if m else 'версию извлечь не удалось')
+print(m.group(0).decode('utf-8', 'replace') if m else 'version unavailable')
 PY
 )
 
 cat >&2 <<MSG
-ЯДРО В prebuilt-lane m5s УСТАРЕЛО ИЛИ ПОДМЕНЕНО.
-  файл:    $IMG
-  ожидаем: $want_md5
-           $want_ver
-  найдено: $have_md5
-           $have_ver
-Что делать: пересобрать 4.9 из worktree M5s kernel49
-(ветка forge/mt6753-49, defconfig m5s_defconfig) скриптом
-build_kernel49.sh, взять получившийся Image.gz-m5sdtb,
-проверить его гейтом tools/check_appended_dtb.sh (хвост обязан быть СТОКОВЫМ
-DTB m5s_stock.dtb байт-в-байт), положить сюда и обновить $EXP.
-
-ГРАНИЦА ЭТОГО ГЕЙТА: он не проверяет, что prebuilt АКТУАЛЕН.  Совпадение md5
-означает лишь «образ соответствует дереву».
+Kernel does not match $EXP
+  file:     $IMG
+  expected: $want_md5  $want_ver
+  found:    $have_md5  $have_ver
+Check the appended M5s device tree with tools/check_appended_dtb.sh.
+Update the expected digest only after verifying the replacement image.
+Matching the digest identifies the image but does not establish that it boots.
 MSG
-echo "prebuilt-kernel: ядро не совпадает с ожидаемым ($have_md5 вместо $want_md5), см. подробности выше"
+echo "prebuilt-kernel: unexpected MD5 ($have_md5 instead of $want_md5)"

@@ -38,6 +38,6 @@ Required external inputs:
 - The matching vendor tree (`vendor/meizu/m5s`) with firmware and platform compatibility changes.
 - A prebuilt `prebuilt-kernel/Image.gz-dtb` matching [EXPECTED.txt](prebuilt-kernel/EXPECTED.txt);
   the build rejects a missing or different kernel. Kernel source:
-  [Linux 4.9 for the M5s](https://github.com/nomorecoolnicknames/mtk-t-alps-release-q0-kernel-4.9-lc/tree/m5s-linux-4.9) (no tested boot image yet).
+  [Linux 4.9 for the M5s](https://github.com/ReMeizu/android_kernel_meizu_m5s/tree/lineage-20.0-m5s) (no tested boot image yet).
 - The audio configs `configs/audio/audio_effects.xml`, `audio_policy_configuration.xml` and
   `a2dp_audio_policy_configuration.xml`, which are not included in this tree.
