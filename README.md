@@ -15,6 +15,9 @@ Device tree for the Meizu M5s for LineageOS 20.0.
 
 ## Status
 
+> **Do not flash builds of this branch yet.** The kernel is configured with the
+> charger driver of the M5c (FAN5405). The M5s has a different charger chip (BQ25890).
+
 - A complete ROM built from this branch has not been tested on the device.
 - Boot, display, touch, Bluetooth, mobile network, camera, audio, sensors, power: untested
 - Wi-Fi: vendor HAL service not integrated; untested
@@ -25,11 +28,9 @@ Device tree for the Meizu M5s for LineageOS 20.0.
 
 ## Building
 
-This is a standalone device tree. There is no complete public LineageOS 20
-manifest for `m5s`. In a LineageOS 20.0 checkout, place this branch at
-`device/meizu/m5s` and supply the matching dependencies below.
-The [public manifests](https://github.com/ReMeizu/android_local_manifests_meizu)
-cover other product configurations.
+Project members can use [meizu_m5s.xml](https://github.com/ReMeizu/android_local_manifests_meizu/blob/lineage-20.0/meizu_m5s.xml).
+It includes private repositories, so for a public checkout place this branch at
+`device/meizu/m5s` in a LineageOS 20.0 tree and supply the dependencies below.
 
 Required external inputs:
 
