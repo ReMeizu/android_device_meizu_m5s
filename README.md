@@ -48,3 +48,10 @@ source build/envsetup.sh
 breakfast m5s
 brunch m5s
 ```
+
+## Shared hardware packages
+
+The [MT6753 product rules](https://github.com/ReMeizu/android_device_meizu_common/blob/lineage-20.0/products/mt6753.mk)
+supply common hardware services and permissions for M2 Note and M5s.
+Sync `device/meizu/common` together with this project. The board keeps its
+own kernel, vendor libraries, USB configuration, thermal policy and memtrack selection.

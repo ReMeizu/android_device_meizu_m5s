@@ -112,93 +112,11 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/rootdir/etc/init/init.m5s.wifi.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.m5s.wifi.rc
 
-# Permissions
-# Fingerprint is not declared until a fingerprint HAL runs; otherwise Settings
-# offers a broken enrollment flow. There is no NFC and no gyroscope.
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/handheld_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/handheld_core_hardware.xml \
-    frameworks/native/data/etc/android.hardware.bluetooth.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth.xml \
-    frameworks/native/data/etc/android.hardware.bluetooth_le.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.bluetooth_le.xml \
-    frameworks/native/data/etc/android.hardware.location.gps.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.location.gps.xml \
-    frameworks/native/data/etc/android.hardware.telephony.gsm.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.gsm.xml \
-    frameworks/native/data/etc/android.hardware.camera.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.xml \
-    frameworks/native/data/etc/android.hardware.camera.front.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.front.xml \
-    frameworks/native/data/etc/android.hardware.camera.autofocus.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.autofocus.xml \
-    frameworks/native/data/etc/android.hardware.camera.flash-autofocus.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.flash-autofocus.xml \
-    frameworks/native/data/etc/android.hardware.sensor.accelerometer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.accelerometer.xml \
-    frameworks/native/data/etc/android.hardware.sensor.compass.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.compass.xml \
-    frameworks/native/data/etc/android.hardware.sensor.light.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.light.xml \
-    frameworks/native/data/etc/android.hardware.sensor.proximity.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.proximity.xml \
-    frameworks/native/data/etc/android.hardware.touchscreen.multitouch.jazzhand.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml \
-    frameworks/native/data/etc/android.hardware.usb.accessory.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.accessory.xml \
-    frameworks/native/data/etc/android.hardware.usb.host.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.host.xml \
-    frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml \
-    frameworks/native/data/etc/android.hardware.wifi.direct.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.direct.xml
-
-# HIDL
-PRODUCT_PACKAGES += \
-    hwservicemanager \
-    vndservicemanager
-
-# Graphics
-# composer@2.1 wraps the HWC 1.1 blob hwcomposer.mt6753 through
-# libhwc2on1adapter. SurfaceFlinger aborts without a composer service.
-PRODUCT_PACKAGES += \
-    android.hardware.graphics.composer@2.1-service \
-    android.hardware.graphics.allocator@2.0-impl \
-    android.hardware.graphics.allocator@2.0-service \
-    android.hardware.graphics.mapper@2.0-impl \
-    libhwc2on1adapter
-
-# Keystore
-# keystore2 needs a KeyMint instance; the AOSP software KeyMint needs no TEE.
-PRODUCT_PACKAGES += \
-    android.hardware.security.keymint-service
-
-# Bluetooth
-# com.android.bluetooth aborts without an IBluetoothHci service.
-PRODUCT_PACKAGES += \
-    android.hardware.bluetooth@1.0-impl \
-    android.hardware.bluetooth@1.1-service
-
-# Sensors / lights / vibrator
-# Passthrough services over the legacy sensors and lights modules. There is no
-# vibrator blob: vibrator.default drives /sys/class/timed_output/vibrator.
-# There is no memtrack blob either, so no memtrack service is installed.
-PRODUCT_PACKAGES += \
-    android.hardware.sensors@1.0-impl \
-    android.hardware.sensors@1.0-service \
-    android.hardware.light@2.0-impl \
-    android.hardware.light@2.0-service \
-    android.hardware.vibrator@1.0-impl \
-    android.hardware.vibrator@1.0-service \
-    vibrator.default
-
-# Camera
-# camera.mt6753 is a HAL1 module wrapped by the provider@2.4 legacy impl;
-# both -impl and -service are required.
-PRODUCT_PACKAGES += \
-    android.hardware.camera.provider@2.4-impl \
-    android.hardware.camera.provider@2.4-service
-
-# GNSS
-# Disabled: gps.mt6753.so cannot load in the vendor namespace (it needs
-# libandroid_runtime and libnativehelper), and a declared but unregistered
-# IGnss blocks system_server. Re-enable together with the manifest entry.
-#PRODUCT_PACKAGES += \
-#    android.hardware.gnss@1.0-impl \
-#    android.hardware.gnss@1.0-service
-
-# Audio
-PRODUCT_PACKAGES += \
-    android.hardware.audio@2.0-service
-
-# Wi-Fi
-# The Wi-Fi vendor HAL service is not installed yet.
-PRODUCT_PACKAGES += \
-    wificond \
-    wpa_supplicant \
-    hostapd
+# MediaTek MT6753 service packages and feature declarations.
+# No memtrack blob. Keep GNSS out of the service list until its HAL
+# loads in the vendor namespace. Fingerprint enrollment is also unavailable.
+MEIZU_MT6753_MEMTRACK := false
+include device/meizu/common/products/mt6753.mk
 
 # Properties
 # Needed before /vendor is mounted, so set through PRODUCT_PROPERTY_OVERRIDES.
